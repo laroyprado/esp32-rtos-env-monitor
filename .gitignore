@@ -1,3 +1,7 @@
 build/
 *.o
 .pio/
+sdkconfig
+sdkconfig.old
+managed_components/
+out/
