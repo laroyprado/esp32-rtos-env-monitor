@@ -1,0 +1,7 @@
+# Two impossible readings (200 C) in a row are thrown away and never raise an alarm.
+t_s,temp_c,hum_pct,press_hpa,event
+0,22,50,1013,
+20,22,50,1013,
+20.5,200,50,1013,jump
+22.5,22,50,1013,jump
+45,22,50,1013,

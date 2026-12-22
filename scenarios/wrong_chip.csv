@@ -1,0 +1,4 @@
+# The chip answers with the wrong id: the firmware refuses it and says so, once.
+t_s,temp_c,hum_pct,press_hpa,event
+0,22,50,1013,bad_id
+15,22,50,1013,

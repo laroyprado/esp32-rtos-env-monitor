@@ -1,0 +1,9 @@
+# A room heats up, the alarm sounds, the button silences it, then it cools down.
+t_s,temp_c,hum_pct,press_hpa,event
+0,21,50,1013,
+15,21,50,1013,
+50,36.5,50,1013,
+60,36.5,50,1013,button
+80,36.5,50,1013,
+130,24,50,1013,
+140,24,50,1013,
