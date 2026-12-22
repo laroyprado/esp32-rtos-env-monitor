@@ -1,0 +1,6 @@
+# Humidity climbs alone: it must raise the alarm even though the temperature is fine.
+t_s,temp_c,hum_pct,press_hpa,event
+0,22,40,1013,
+10,22,40,1013,
+60,22,92,1013,
+75,22,92,1013,
