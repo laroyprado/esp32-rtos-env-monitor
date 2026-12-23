@@ -1,0 +1,6 @@
+# The display keeps the I2C bus busy. The sensor cannot get the mutex, gives up after
+# 200 ms each time, and the alarm state machine reports a sensor failure.
+t_s,temp_c,hum_pct,press_hpa,event
+0,22,50,1013,
+15,22,50,1013,hold_display
+50,22,50,1013,

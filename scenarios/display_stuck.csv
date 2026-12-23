@@ -1,0 +1,5 @@
+# The display task hangs. The supervisor names it and stops feeding the watchdog.
+t_s,temp_c,hum_pct,press_hpa,event
+0,22,50,1013,
+20,22,50,1013,freeze:display_task
+50,22,50,1013,

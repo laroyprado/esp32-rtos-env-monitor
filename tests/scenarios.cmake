@@ -12,7 +12,7 @@ if(TARGET sim_host)
 
   add_scenario(heat_up heat_up.csv
     "-DEXPECT_1=state.:.normal" "-DEXPECT_2=state.:.warn" "-DEXPECT_3=state.:.alarm"
-    "-DEXPECT_4=detail.:.silenced" "-DEXPECT_5=sim_end"
+    "-DEXPECT_4=detail.:.silenced" "-DEXPECT_5=sim_end" "-DEXPECT_6=reset_requested=0"
     "-DNOT_1=sensor_fail")
 
   add_scenario(loose_wire loose_wire.csv
@@ -27,4 +27,10 @@ if(TARGET sim_host)
 
   add_scenario(wrong_chip wrong_chip.csv
     "-DEXPECT_1=bad_chip_id" "-DNOT_1=sensor_ready")
+
+  add_scenario(display_stuck display_stuck.csv
+    "-DEXPECT_1=task_stalled.,.detail.:.display_task" "-DEXPECT_2=reset_requested=1")
+
+  add_scenario(bus_stuck bus_stuck.csv
+    "-DEXPECT_1=mutex_timeout" "-DEXPECT_2=state.:.sensor_fail")
 endif()
