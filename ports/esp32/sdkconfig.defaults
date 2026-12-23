@@ -1,0 +1,7 @@
+# The supervisor feeds the task watchdog; if it stops, the chip resets.
+CONFIG_ESP_TASK_WDT_EN=y
+CONFIG_ESP_TASK_WDT_INIT=n
+CONFIG_ESP_TASK_WDT_PANIC=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=3
+# Priority inheritance on mutexes is always on in FreeRTOS; keep the tick at 1 ms.
+CONFIG_FREERTOS_HZ=1000
