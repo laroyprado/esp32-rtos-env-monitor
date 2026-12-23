@@ -1,4 +1,4 @@
-/* hal.h on the ESP32: I2C, GPIO, UART console, TWAI (CAN) and the task watchdog.
+/* hal.h on the ESP32: I2C, GPIO, UART console, TWAI (CAN), the OLED and the task watchdog.
    Written for ESP-IDF 5.4. Compiles; not run on a board yet. */
 #include <stdio.h>
 #include <string.h>
@@ -9,6 +9,7 @@
 #include "esp_task_wdt.h"
 #include "hal.h"
 #include "pins.h"
+#include "ssd1306.h"
 
 static const char *TAG = "hal";
 static i2c_master_bus_handle_t s_bus;
@@ -58,9 +59,30 @@ int hal_i2c_write(uint8_t addr, uint8_t reg, uint8_t value) {
 void hal_led_set(int on) { gpio_set_level(PIN_LED, on); }
 void hal_buzzer_set(int on) { gpio_set_level(PIN_BUZZER, on); }
 
+static int oled_write(void *ctx, uint8_t control, const uint8_t *data, size_t len) {
+    (void)ctx;
+    uint8_t buf[SSD1306_W + 1];                  /* control byte + one page */
+    for (size_t off = 0; off < len; off += SSD1306_W) {
+        size_t n = len - off < SSD1306_W ? len - off : SSD1306_W;
+        buf[0] = control;
+        memcpy(buf + 1, data + off, n);
+        if (i2c_master_transmit(s_dev[1], buf, n + 1, 50) != ESP_OK) return -1;
+    }
+    return 0;
+}
+
 void hal_display_draw(const char *l1, const char *l2, const char *l3) {
-    /* TODO: SSD1306 driver (init sequence + a small font). Until then the text goes to the log. */
-    ESP_LOGD(TAG, "display: %s | %s | %s", l1, l2, l3);
+    static ssd1306_t oled;
+    static int ready;
+    if (!ready) {                                 /* no screen yet, or it was unplugged: try again */
+        if (ssd1306_init(&oled, oled_write, NULL) != 0) return;
+        ready = 1;
+    }
+    ssd1306_clear(&oled);
+    ssd1306_text(&oled, 0, 1, l1);
+    ssd1306_text(&oled, 0, 3, l2);
+    ssd1306_text(&oled, 0, 5, l3);
+    if (ssd1306_flush(&oled) != 0) ready = 0;     /* the next call initialises it again */
 }
 
 void hal_log_line(const char *line) { printf("%s\n", line); }
