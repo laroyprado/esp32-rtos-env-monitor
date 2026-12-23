@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <rect width="760" height="460" fill="#ffffff"/>
+  <text x="20" y="28" font-size="16" font-weight="bold" fill="#1a1a1a">Wiring (ESP32 DevKit, classic pin numbers, check against the board)</text>
+
+  <!-- ESP32 -->
+  <rect x="290" y="60" width="180" height="330" rx="6" fill="#f2f2ee" stroke="#333" stroke-width="1.5"/>
+  <text x="380" y="85" text-anchor="middle" font-weight="bold">ESP32</text>
+  <g fill="#1a1a1a">
+    <text x="300" y="125">3V3</text>
+    <text x="300" y="155">GND</text>
+    <text x="300" y="185">GPIO21 (SDA)</text>
+    <text x="300" y="215">GPIO22 (SCL)</text>
+    <text x="300" y="255">GPIO2 (LED)</text>
+    <text x="300" y="285">GPIO5 (buzzer)</text>
+    <text x="300" y="315">GPIO4 (button)</text>
+    <text x="300" y="345">GPIO25 (CAN TX)</text>
+    <text x="300" y="372">GPIO26 (CAN RX)</text>
+  </g>
+
+  <!-- BME280 -->
+  <rect x="20" y="90" width="150" height="120" rx="6" fill="#eef3ee" stroke="#333" stroke-width="1.5"/>
+  <text x="95" y="112" text-anchor="middle" font-weight="bold">BME280</text>
+  <text x="30" y="138">VIN  3V3 (not 5 V)</text>
+  <text x="30" y="158">GND</text>
+  <text x="30" y="178">SDI  SDA</text>
+  <text x="30" y="198">SCK  SCL   SDO to GND = 0x76</text>
+  <!-- SSD1306 -->
+  <rect x="20" y="235" width="150" height="80" rx="6" fill="#eef3ee" stroke="#333" stroke-width="1.5"/>
+  <text x="95" y="257" text-anchor="middle" font-weight="bold">OLED SSD1306 (0x3C)</text>
+  <text x="30" y="280">VCC 3V3, GND, SDA, SCL</text>
+  <text x="30" y="300">same I2C bus as the BME280</text>
+
+  <!-- I2C bus lines -->
+  <g stroke="#1f6f43" stroke-width="2" fill="none">
+    <path d="M170 175 H230 V185 H290"/>
+    <path d="M170 195 H220 V215 H290"/>
+    <path d="M170 270 H230 V185"/>
+    <path d="M170 285 H220 V215"/>
+  </g>
+  <text x="180" y="168" fill="#1f6f43">SDA</text>
+  <text x="180" y="188" fill="#1f6f43">SCL</text>
+  <text x="196" y="330" fill="#555">4.7 k pull-ups to 3V3 on SDA and SCL</text>
+  <text x="196" y="346" fill="#555">(most breakout boards already have them)</text>
+
+  <!-- outputs on the right -->
+  <g stroke="#333" stroke-width="1.5" fill="#fff">
+    <rect x="560" y="236" width="120" height="30" rx="4"/>
+    <rect x="560" y="272" width="120" height="30" rx="4"/>
+    <rect x="560" y="308" width="120" height="30" rx="4"/>
+    <rect x="560" y="344" width="170" height="40" rx="4"/>
+  </g>
+  <g stroke="#333" stroke-width="1.5" fill="none">
+    <path d="M470 251 H560"/><path d="M470 281 H500 V287 H560"/><path d="M470 311 H530 V323 H560"/>
+    <path d="M470 341 H520 V356 H560"/><path d="M470 368 H520 V374 H560"/>
+  </g>
+  <text x="570" y="256">LED + resistor</text>
+  <text x="570" y="292">buzzer (transistor)</text>
+  <text x="570" y="328">button to GND</text>
+  <text x="568" y="362">CAN transceiver (3.3 V)</text>
+  <text x="568" y="378">CANH / CANL to the bus</text>
+
+  <text x="20" y="430" fill="#555">Power the BME280 from 3V3 only. The buzzer goes through a transistor: do not drive it straight from the pin if it draws more than the pin allows.</text>
+</svg>
