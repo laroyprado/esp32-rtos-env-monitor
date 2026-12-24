@@ -16,5 +16,5 @@ idf.py build
 ```
 
 **Status:** builds with ESP-IDF 5.4 for the classic ESP32 (`idf.py build`, about 230 KB of the 1 MB
-app partition). Not run on a board yet. The OLED driver is not written (`hal_display_draw` only logs);
-everything else the host tests exercise goes through the same task code.
+app partition). Not run on a board yet. The SSD1306 driver (`drivers/ssd1306.c`) is tested on the host
+against a fake display; the I2C wiring to a real panel is untested.
